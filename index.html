@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Пион и Лён — цветочная студия в Ташкенте (демо)</title>
+<meta name="description" content="Демо-сайт вымышленной цветочной студии «Пион и Лён». Учебный портфолио-проект.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+
+<div class="demo-bar">Демо-проект: «Пион и Лён» — вымышленная студия. Заказы не принимаются.</div>
+
+<div class="loader" id="loader" aria-hidden="true">
+  <svg viewBox="0 0 120 120" class="bud">
+    <g class="bud__p">
+      <ellipse class="pt pt1" cx="60" cy="60" rx="14" ry="34"/>
+      <ellipse class="pt pt2" cx="60" cy="60" rx="14" ry="34"/>
+      <ellipse class="pt pt3" cx="60" cy="60" rx="14" ry="34"/>
+      <ellipse class="pt pt4" cx="60" cy="60" rx="14" ry="34"/>
+      <ellipse class="pt pt5" cx="60" cy="60" rx="14" ry="34"/>
+      <circle cx="60" cy="60" r="7" fill="#E9B949"/>
+    </g>
+  </svg>
+  <div class="loader__name">Пион и Лён</div>
+</div>
+
+<div class="petals" id="petals" aria-hidden="true"></div>
+
+<header class="head" id="head">
+  <a href="#top" class="logo">Пион <i>и</i> Лён</a>
+  <nav class="nav" id="nav">
+    <a href="#catalog">Каталог</a>
+    <a href="#builder">Свой букет</a>
+    <a href="#how">Как это работает</a>
+    <a href="#studio">Студия</a>
+    <a href="#reviews">Отзывы</a>
+    <a href="#contacts">Контакты</a>
+  </nav>
+  <button class="cartbtn" id="cartBtn" aria-label="Корзина">
+    <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M5 8h14l-1.2 11H6.2L5 8Z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/></svg>
+    <span class="cartbtn__n" id="cartN">0</span>
+  </button>
+  <button class="burger" id="burger" aria-label="Меню" aria-expanded="false"><span></span><span></span></button>
+</header>
+
+<main id="top">
+
+<section class="hero">
+  <div class="hero__txt">
+    <p class="eyebrow">Цветочная студия · Ташкент</p>
+    <h1>Цветы, которые <em>говорят</em> за&nbsp;вас</h1>
+    <p class="hero__lead">Собираем букеты в день заказа из свежих пионов, роз и хризантем. Доставим по городу за&nbsp;2&nbsp;часа.</p>
+    <div class="hero__btns">
+      <a href="#catalog" class="btn">Выбрать букет</a>
+      <a href="#builder" class="btn btn--ghost">Собрать свой</a>
+    </div>
+    <ul class="hero__facts">
+      <li><b>2 ч</b> доставка</li>
+      <li><b>12</b> авторских букетов</li>
+      <li><b>8:00–22:00</b> ежедневно</li>
+    </ul>
+  </div>
+  <div class="hero__img">
+    <div class="hero__arch"><img src="img/hero.webp" alt="Белые пионы в сетчатой сумке на зелёном фоне" fetchpriority="high"></div>
+    <div class="hero__badge">свежие<br>каждое утро</div>
+  </div>
+</section>
+
+<svg class="wave" viewBox="0 0 1440 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0 30C240 70 480 0 720 30s480 40 720 0V60H0Z" fill="#EFE5D6"/></svg>
+
+<section class="occ" id="occ">
+  <h2 class="h2 center">Выберите повод</h2>
+  <div class="occ__row" id="occRow"></div>
+</section>
+
+<section class="sec" id="catalog">
+  <div class="sec__head">
+    <h2 class="h2">Каталог букетов</h2>
+    <div class="tools">
+      <div class="chips" id="chips" role="tablist"></div>
+      <select id="sort" aria-label="Сортировка">
+        <option value="def">Сначала популярные</option>
+        <option value="asc">Подешевле</option>
+        <option value="desc">Подороже</option>
+      </select>
+    </div>
+  </div>
+  <div class="grid" id="grid"></div>
+  <p class="empty" id="empty" hidden>По этому фильтру пока пусто — выберите другой повод.</p>
+</section>
+
+<section class="sec sec--lin" id="builder">
+  <div class="builder">
+    <div class="builder__view">
+      <div class="builder__pic" id="bPic"><img id="bImg" src="img/b10.webp" alt="Пример выбранного букета"></div>
+      <p class="builder__note">Фото — пример стиля. Точный состав флорист подберёт по сезону.</p>
+    </div>
+    <div class="builder__form">
+      <h2 class="h2">Соберите свой букет</h2>
+      <fieldset><legend>Размер</legend>
+        <div class="opts" data-g="size"></div></fieldset>
+      <fieldset><legend>Палитра</legend>
+        <div class="opts" data-g="pal"></div></fieldset>
+      <fieldset><legend>Упаковка</legend>
+        <div class="opts" data-g="wrap"></div></fieldset>
+      <div class="builder__sum">
+        <div><span>Итого</span><strong id="bPrice">—</strong></div>
+        <button class="btn" id="bAdd">В корзину</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="how">
+  <div class="how">
+    <div class="how__imgs">
+      <figure class="how__a"><img src="img/about2.webp" alt="Флорист держит букет белых роз в крафте" loading="lazy"></figure>
+      <figure class="how__b"><img src="img/about1.webp" alt="Нежный букет хризантем в руке" loading="lazy"></figure>
+    </div>
+    <div>
+      <h2 class="h2">Как это работает</h2>
+      <ol class="steps">
+        <li><span>1</span><div><h3>Выбираете букет</h3><p>В каталоге или в конструкторе — с размером, палитрой и упаковкой.</p></div></li>
+        <li><span>2</span><div><h3>Оформляете заказ</h3><p>Имя, телефон, адрес и время. Открытку напишем от руки.</p></div></li>
+        <li><span>3</span><div><h3>Флорист собирает</h3><p>Свежие цветы поступают утром, букет собирается под ваш заказ.</p></div></li>
+        <li><span>4</span><div><h3>Привозим или ждём в студии</h3><p>Доставка от 30 000 сум, бесплатно от 600 000 сум.</p></div></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section class="sec sec--plum" id="studio">
+  <h2 class="h2 center light">Наша студия</h2>
+  <div class="studio">
+    <figure class="s1"><img src="img/studio1.webp" alt="Вёдра с цветами в студии" loading="lazy"></figure>
+    <figure class="s2"><img src="img/studio3.webp" alt="Полки с цветами в студии" loading="lazy"></figure>
+    <figure class="s3"><img src="img/studio2.webp" alt="Витрина с розами и анемонами" loading="lazy"></figure>
+  </div>
+  <p class="studio__t">Мы работаем с небольшими партиями и не держим цветы дольше трёх дней. Если бутон не раскрылся — заменим букет бесплатно.</p>
+</section>
+
+<section class="sec" id="reviews">
+  <h2 class="h2 center">Что говорят клиенты</h2>
+  <div class="rev">
+    <blockquote><p>«Заказала пионы маме на день рождения — привезли ровно в назначенный час, бутоны были как на фото».</p><cite>Дилноза, Мирзо-Улугбекский район</cite></blockquote>
+    <blockquote><p>«Красные розы в упаковке выглядели дороже своей цены. Открытка от руки — приятная мелочь».</p><cite>Рустам, Юнусабад</cite></blockquote>
+    <blockquote><p>«Собрала свой букет в конструкторе, флорист ещё и подсказал, что добавить. Простоял десять дней».</p><cite>Малика, Чиланзар</cite></blockquote>
+  </div>
+  <p class="fine">Отзывы вымышлены в рамках демо-проекта.</p>
+</section>
+
+<section class="sec sec--lin" id="contacts">
+  <div class="contacts">
+    <div>
+      <h2 class="h2">Приходите в студию</h2>
+      <dl>
+        <dt>Адрес</dt><dd>Ташкент, ул. Примерная, 12 (вымышленный адрес)</dd>
+        <dt>Часы работы</dt><dd>Ежедневно, 8:00–22:00</dd>
+        <dt>Телефон</dt><dd>+998 00 000 00 00 (демо)</dd>
+      </dl>
+      <a href="#catalog" class="btn">Выбрать букет</a>
+    </div>
+    <div class="map" aria-hidden="true"><span>Здесь будет карта</span></div>
+  </div>
+</section>
+</main>
+
+<footer class="foot">
+  <div class="logo">Пион <i>и</i> Лён</div>
+  <p>Учебный демо-проект. Студия, адрес, телефон и отзывы вымышлены. Фотографии — иллюстративные.</p>
+</footer>
+
+<!-- Корзина -->
+<aside class="drawer" id="drawer" aria-hidden="true">
+  <div class="drawer__bg" data-close></div>
+  <div class="drawer__box" role="dialog" aria-label="Корзина">
+    <div class="drawer__top"><h3>Корзина</h3><button class="x" data-close aria-label="Закрыть">×</button></div>
+    <div class="drawer__list" id="cartList"></div>
+    <div class="drawer__bot">
+      <div class="row"><span>Букеты</span><b id="cSub">0</b></div>
+      <div class="row"><span>Доставка</span><b id="cDel">—</b></div>
+      <div class="row total"><span>Итого</span><b id="cTot">0</b></div>
+      <p class="hint" id="cHint"></p>
+      <button class="btn btn--full" id="toCheckout">Оформить заказ</button>
+    </div>
+  </div>
+</aside>
+
+<!-- Карточка букета -->
+<dialog id="bq" class="dlg">
+  <button class="x" data-dclose aria-label="Закрыть">×</button>
+  <div class="bq">
+    <img id="bqImg" alt="">
+    <div class="bq__t">
+      <p class="eyebrow" id="bqOcc"></p>
+      <h3 id="bqName"></h3>
+      <p id="bqDesc"></p>
+      <p class="bq__sz" id="bqSize"></p>
+      <div class="bq__buy"><strong id="bqPrice"></strong><button class="btn" id="bqAdd">В корзину</button></div>
+    </div>
+  </div>
+</dialog>
+
+<!-- Оформление -->
+<dialog id="co" class="dlg dlg--s">
+  <button class="x" data-dclose aria-label="Закрыть">×</button>
+  <form id="coForm" novalidate>
+    <h3>Оформление заказа</h3>
+    <div class="seg" role="radiogroup">
+      <label><input type="radio" name="mode" value="del" checked><span>Доставка</span></label>
+      <label><input type="radio" name="mode" value="pick"><span>Самовывоз</span></label>
+    </div>
+    <label class="f">Ваше имя<input name="name" autocomplete="name" required><em></em></label>
+    <label class="f">Телефон<input name="phone" type="tel" inputmode="tel" placeholder="+998 90 123 45 67" autocomplete="tel" required><em></em></label>
+    <label class="f" id="addrF">Адрес доставки<input name="addr" autocomplete="street-address"><em></em></label>
+    <div class="two">
+      <label class="f">Дата<input name="date" type="date" required><em></em></label>
+      <label class="f">Время<select name="time"></select></label>
+    </div>
+    <label class="f">Текст открытки (по желанию)<textarea name="card" rows="2" maxlength="140"></textarea></label>
+    <div class="co__sum"><span>К оплате при получении</span><b id="coTot"></b></div>
+    <button class="btn btn--full" type="submit">Подтвердить заказ</button>
+    <p class="fine">Демо: заказ никуда не отправляется.</p>
+  </form>
+  <div class="ok" id="coOk" hidden>
+    <div class="ok__ic">✿</div>
+    <h3>Заказ принят!</h3>
+    <p>Это демо, поэтому ничего не отправлено. Но вот так выглядел бы текст заказа для флориста:</p>
+    <pre id="coText"></pre>
+    <div class="ok__btns">
+      <button class="btn btn--ghost" id="coCopy">Скопировать</button>
+      <button class="btn" data-dclose>Готово</button>
+    </div>
+  </div>
+</dialog>
+
+<div class="toast" id="toast" role="status"></div>
+<script src="script.js"></script>
+</body>
+</html>
